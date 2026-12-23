@@ -98,6 +98,19 @@ test("published routes, search data and feeds are generated, with the original t
   }
 });
 
+test("post bylines use the credited author and reserve the blog avatar for the site author", async () => {
+  const byline = async (slug) => {
+    const html = await read(`posts/${slug}/index.html`);
+    return html.match(/<div class="post-byline">([\s\S]*?)<\/div>/)?.[1] ?? "";
+  };
+  const guest = await byline("loop-engineering");
+  assert.match(guest, /<span>Andrew Ng<\/span>/);
+  assert.doesNotMatch(guest, /github-avatar|PushyTao/);
+  const owner = await byline("writing-with-hexo");
+  assert.match(owner, /<span>PushyTao<\/span>/);
+  assert.match(owner, /github-avatar/);
+});
+
 test("every generated HTML page has metadata and valid internal href/src destinations, including anchors", async () => {
   const files = (await walk(publicDir)).filter((file) =>
     file.endsWith(".html"),

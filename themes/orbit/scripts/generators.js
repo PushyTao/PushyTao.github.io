@@ -89,7 +89,7 @@ hexo.extend.generator.register("orbit-data", function (locals) {
 <title>${xml(config.title)}</title><subtitle>${xml(config.description)}</subtitle>
 <id>${xml(base.href)}</id><link href="${xml(base.href)}"/><link rel="self" href="${xml(absolute("atom.xml"))}"/>
 <updated>${latest}</updated><author><name>${xml(config.author || config.title)}</name></author>
-${posts.map((post, index) => `<entry><title>${xml(post.title)}</title><id>${xml(absolute(post.path))}</id><link href="${xml(absolute(post.path))}"/><published>${date(post.date)}</published><updated>${date(post.updated || post.date)}</updated><summary type="text">${xml(search[index].content.slice(0, 280))}</summary></entry>`).join("\n")}
+${posts.map((post, index) => `<entry><title>${xml(post.title)}</title><id>${xml(absolute(post.path))}</id><link href="${xml(absolute(post.path))}"/>${post.author ? `<author><name>${xml(post.author)}</name></author>` : ""}<published>${date(post.date)}</published><updated>${date(post.updated || post.date)}</updated><summary type="text">${xml(search[index].content.slice(0, 280))}</summary></entry>`).join("\n")}
 </feed>`;
   const routes = new Map([
     [base.href, latest],

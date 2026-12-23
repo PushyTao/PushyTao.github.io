@@ -27,6 +27,7 @@ const locals = {
   posts: collection([
     {
       title: "C++ & <code>",
+      author: "A & B",
       path: "2026/10/01/cpp/",
       source: "_posts/cpp.md",
       date: new Date("2026-10-01T02:00:00Z"),
@@ -96,6 +97,7 @@ test("Atom XML escapes content and uses stable absolute identifiers and valid da
   assert.match(xml, /<id>https:\/\/example\.com\/2026\/10\/01\/cpp\/<\/id>/);
   assert.match(xml, /<updated>2026-10-02T02:00:00\.000Z<\/updated>/);
   assert.match(xml, /<name>Tao &amp; friends<\/name>/);
+  assert.match(xml, /<entry>[\s\S]*<author><name>A &amp; B<\/name><\/author>/);
   assert.doesNotMatch(xml, /Unpublished|Original empty/);
   assert.equal((xml.match(/<entry>/g) || []).length, 1);
 });
